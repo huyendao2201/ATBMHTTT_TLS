@@ -1,0 +1,7 @@
+﻿Platform,Total_Root_Certs,Brand_CAs_Replicated,Brand_CAs_Paper,Difference
+Apple,158,70,71,-1
+Google,129,63,66,-3
+Microsoft,251,113,105,8
+Mozilla,144,62,63,-1
+Openjdk,89,35,35,0
+Oracle,93,38,37,1

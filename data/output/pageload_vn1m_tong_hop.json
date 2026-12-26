@@ -1,0 +1,95 @@
+{
+  "tag": "vn1m",
+  "total_urls": 1000000,
+  "top_http_status": {
+    "200": 464571,
+    "404": 159942,
+    "403": 24304,
+    "301": 9297,
+    "500": 7938,
+    "503": 6445,
+    "302": 2785,
+    "410": 2592,
+    "502": 2135,
+    "400": 1956
+  },
+  "top_errors": {
+    "DNS_ERROR": 232835,
+    "TIMEOUT": 72538,
+    "CONN_REFUSED": 11764,
+    "SSL_ERROR:SSLError": 1744,
+    "BAD_HTTP_STATUS": 1323,
+    "OS_ERROR:64": 928,
+    "EMPTY_RESPONSE": 919,
+    "OS_ERROR:121": 457,
+    "OS_ERROR:None": 194,
+    "OS_ERROR:10054": 97
+  },
+  "variants": {
+    "L1_loaded_https": {
+      "count": 628991,
+      "pct_of_total": 62.9,
+      "unique_issuer_o": 84,
+      "hhi": 2906.0,
+      "shares": {
+        "Let's Encrypt": 47.39,
+        "Cloudflare": 0.01,
+        "cPanel": 0.03,
+        "Sectigo": 8.46,
+        "DigiCert": 5.47,
+        "Google Trust Services": 17.18,
+        "GoDaddy": 0.01,
+        "Amazon": 0.23,
+        "ZeroSSL": 1.24,
+        "GlobalSign": 15.58,
+        "Other": 4.38
+      }
+    },
+    "L2_http200_https": {
+      "count": 437799,
+      "pct_of_total": 43.78,
+      "unique_issuer_o": 51,
+      "hhi": 2881.3,
+      "shares": {
+        "Let's Encrypt": 47.16,
+        "Cloudflare": 0.0,
+        "cPanel": 0.02,
+        "Sectigo": 9.43,
+        "DigiCert": 6.16,
+        "Google Trust Services": 15.06,
+        "GoDaddy": 0.01,
+        "Amazon": 0.28,
+        "ZeroSSL": 1.3,
+        "GlobalSign": 17.0,
+        "Other": 3.58
+      }
+    },
+    "L3_any_https_cert": {
+      "count": 642404,
+      "pct_of_total": 64.24,
+      "unique_issuer_o": 88,
+      "hhi": 2902.5,
+      "shares": {
+        "Let's Encrypt": 47.23,
+        "Cloudflare": 0.01,
+        "cPanel": 0.03,
+        "Sectigo": 8.36,
+        "DigiCert": 5.41,
+        "Google Trust Services": 17.72,
+        "GoDaddy": 0.01,
+        "Amazon": 0.23,
+        "ZeroSSL": 1.23,
+        "GlobalSign": 15.44,
+        "Other": 4.32
+      }
+    }
+  },
+  "l1_security_metrics": {
+    "tls13_pct": 84.48,
+    "acme_le100d_pct": 66.1,
+    "compliant_le398d_pct": 99.15,
+    "ct_sct_pct": 98.78,
+    "self_signed_pct": 1.2,
+    "expired_pct": 2.29
+  }
+}

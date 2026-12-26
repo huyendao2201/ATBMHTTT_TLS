@@ -1,0 +1,22 @@
+{
+  "crawl": "CC-MAIN-2023-06",
+  "seed": 42,
+  "total_vn_blocks": 6216,
+  "chunks_done": 129,
+  "chunks_total": 129,
+  "corpus_vn_records": 18645315,
+  "corpus_unique_vn_hosts": 150684,
+  "sample_urls": 1000000,
+  "sample_https_urls": 840457,
+  "sample_http200_urls": 892132,
+  "sample_unique_hosts": 87420,
+  "sample_hosts_by_zone": {
+    ".com.vn": 22028,
+    ".edu.vn": 7428,
+    ".gov.vn": 3246,
+    ".org.vn": 1002,
+    ".net.vn": 1013,
+    ".vn_other": 52703
+  },
+  "elapsed_seconds": 366.8
+}

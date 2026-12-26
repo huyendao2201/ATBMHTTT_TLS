@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mozilla TLS Observatory - Web Dashboard</title>
+    <link rel="stylesheet" href="scanner.css">
+    <script src="scanner.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🔒</span>
+            <h1>Mozilla TLS Observatory</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/static/index.html" class="nav-link active">Scanner</a>
+            <a href="/static/certsplainer.html" class="nav-link">Certificate Explainer</a>
+            <a href="/static/ev-checker.html" class="nav-link">EV Checker</a>
+            <a href="/api/v1/__stats__" target="_blank" class="nav-link">API Stats</a>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                API Online (Port 8083)
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h2>TLS / SSL Configuration Analyzer</h2>
+            <p>Scan your servers and compare against Mozilla's Security Guidelines</p>
+        </section>
+
+        <!-- Scan Input Box -->
+        <section class="scan-box">
+            <div class="input-group">
+                <input type="text" id="inputTarget" class="input-target" placeholder="Enter domain or host (e.g. google.com, mozilla.org, t01.lab.test)..." autocomplete="off" spellcheck="false" value="google.com">
+                <button type="button" id="btnScan" class="btn-scan">
+                    <span>⚡ Scan Website</span>
+                </button>
+            </div>
+            <div class="scan-options">
+                <div class="quick-targets">
+                    <span>Quick test:</span>
+                    <button type="button" class="quick-chip" data-target="google.com">google.com</button>
+                    <button type="button" class="quick-chip" data-target="mozilla.org">mozilla.org</button>
+                    <button type="button" class="quick-chip" data-target="github.com">github.com</button>
+                    <button type="button" class="quick-chip" data-target="cloudflare.com">cloudflare.com</button>
+                </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="chkRescan" checked>
+                    <span>Force fresh rescan (ignore cache)</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Loading Card -->
+        <section id="loadingCard" class="loading-card">
+            <div class="spinner"></div>
+            <div id="loadingText" class="loading-text">Initiating scan...</div>
+            <div id="loadingSubtext" class="loading-subtext">Waiting for scanner to connect and evaluate target...</div>
+        </section>
+
+        <!-- Error Card -->
+        <section id="errorCard" class="section-card" style="display:none; border-color:var(--grade-f);">
+            <div class="section-title" style="color:var(--grade-f);">⚠️ Scan Failed</div>
+            <p id="errorText" style="color:var(--text-secondary);"></p>
+        </section>
+
+        <!-- Results Card -->
+        <section id="resultsCard" class="results-card">
+            
+            <!-- Grade Banner -->
+            <div class="grade-banner">
+                <div class="grade-left">
+                    <div id="resGradeBadge" class="grade-badge grade-A">A</div>
+                    <div class="grade-info">
+                        <h3 id="resTarget">example.com</h3>
+                        <p id="resScore">Score: 93/100</p>
+                        <div id="resTags" class="grade-tags"></div>
+                    </div>
+                </div>
+                <div style="text-align: right; color: var(--text-muted); font-size: 0.85rem;">
+                    <div>Scanned at:</div>
+                    <strong id="resTimestamp" style="color: var(--text-secondary);"></strong>
+                </div>
+            </div>
+
+            <!-- Certificate Details -->
+            <div class="section-card">
+                <div class="section-title">📜 Server Certificate Information</div>
+                <div class="data-grid" id="certDetails">
+                    <div class="data-item">
+                        <div class="data-label">Common Name (CN)</div>
+                        <div id="certCN" class="data-value">-</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Organization (O)</div>
+                        <div id="certOrg" class="data-value">-</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Issuer</div>
+                        <div id="certIssuer" class="data-value">-</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Validity Period</div>
+                        <div id="certValidity" class="data-value">-</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Public Key</div>
+                        <div id="certKey" class="data-value">-</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Signature Algorithm</div>
+                        <div id="certSigAlg" class="data-value">-</div>
+                    </div>
+                    <div class="data-item" style="grid-column: 1 / -1;">
+                        <div class="data-label">Subject Alternative Names (SAN)</div>
+                        <div id="certSAN" class="data-value">-</div>
+                    </div>
+                    <div class="data-item" style="grid-column: 1 / -1;">
+                        <div class="data-label">SHA-256 Fingerprint</div>
+                        <div id="certSha256" class="data-value" style="font-family: monospace; font-size: 0.85rem;">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Stores -->
+            <div class="section-card">
+                <div class="section-title">🛡️ Trust Store Compatibility</div>
+                <div class="trust-grid">
+                    <div id="trustMozilla" class="trust-item">
+                        <div class="trust-icon">✓</div>
+                        <div class="trust-name">Mozilla NSS</div>
+                    </div>
+                    <div id="trustMicrosoft" class="trust-item">
+                        <div class="trust-icon">✓</div>
+                        <div class="trust-name">Microsoft</div>
+                    </div>
+                    <div id="trustApple" class="trust-item">
+                        <div class="trust-icon">✓</div>
+                        <div class="trust-name">Apple</div>
+                    </div>
+                    <div id="trustAndroid" class="trust-item">
+                        <div class="trust-icon">✓</div>
+                        <div class="trust-name">Android</div>
+                    </div>
+                    <div id="trustUbuntu" class="trust-item">
+                        <div class="trust-icon">✓</div>
+                        <div class="trust-name">Ubuntu</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connection & Server Parameters -->
+            <div class="section-card">
+                <div class="section-title">⚙️ Connection & Server Parameters</div>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-label">Scanned IP</div>
+                        <div id="resScanIP" class="data-value">-</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Server Side Cipher Ordering</div>
+                        <div id="resServerSide" class="data-value">-</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Curves Fallback</div>
+                        <div id="resCurvesFallback" class="data-value">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ciphersuite Evaluation -->
+            <div class="section-card">
+                <div class="section-title">🔐 Cipher Suites & Protocols</div>
+                <div style="overflow-x: auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Prio</th>
+                                <th>Cipher Suite</th>
+                                <th>Protocols</th>
+                                <th>Forward Secrecy (PFS)</th>
+                                <th>Elliptic Curves</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cipherBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="section-card">
+                <div class="section-title">💡 Mozilla Guidelines & Analyzers</div>
+                <ul id="recList" class="rec-list">
+                </ul>
+            </div>
+
+            <!-- Client Compatibility -->
+            <div class="section-card">
+                <div class="section-title">📱 SSLLabs Client Compatibility</div>
+                <div style="overflow-x: auto; max-height: 360px;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Version</th>
+                                <th>Negotiated Protocol</th>
+                                <th>Negotiated Cipher</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientSupportBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Raw JSON Output -->
+            <div class="section-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div class="section-title" style="margin-bottom:0; border:none; padding:0;">📄 Raw JSON Result</div>
+                    <button type="button" id="btnCopyJson" class="btn-copy">📋 Copy JSON</button>
+                </div>
+                <pre id="jsonRaw" class="json-container"></pre>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>Mozilla TLS Observatory self-hosted stack • Running on Docker Engine</p>
+        </footer>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+CA,paper_pct,P1_pct,P2_pct,D_pct
+Let's Encrypt,62,52.15,52.77,58.96
+Cloudflare,12,0.01,0.0,0.02
+cPanel,5,0.01,0.0,0.02
+Sectigo,5,4.06,3.72,5.12
+DigiCert,4,4.13,3.88,2.76
+Google Trust Services,4,24.09,25.22,19.91
+GoDaddy,2,2.38,2.28,3.35
+Amazon,1,4.1,4.22,2.0
+ZeroSSL,1,0.68,0.6,0.83
+GlobalSign,1,2.35,2.23,1.48
+Other,3,6.06,5.09,5.55

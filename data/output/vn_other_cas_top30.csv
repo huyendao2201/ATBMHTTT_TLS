@@ -1,0 +1,31 @@
+label,ca_brand,host_count,pct_of_vn_success_hosts
+none,none,430,0.93
+(Trống O= / Tự ký / Mặc định),dummy-fallback,184,0.4
+GoGetSSL,GoGetSSL,141,0.31
+Plesk,Plesk,128,0.28
+(Trống O= / Tự ký / Mặc định),localhost,102,0.22
+SSL Corporation,SSL.com,98,0.21
+Internet Widgits Pty Ltd,Internet Widgits Pty Ltd,97,0.21
+Hao Quang Viet Software Company Limited,Hao Quang Viet Software Company Limited,71,0.15
+DirectAdmin Self-Signed,DirectAdmin Self-Signed,65,0.14
+SomeOrganization,SomeOrganization,55,0.12
+Entrust Limited,Entrust,42,0.09
+FASTPANEL,FASTPANEL,25,0.05
+(Trống O= / Tự ký / Mặc định),TRAEFIK DEFAULT CERT,14,0.03
+Dis,Dis,12,0.03
+(Trống O= / Tự ký / Mặc định),103-77-162-46.cprapid.com,12,0.03
+(Trống O= / Tự ký / Mặc định),salehost.cloudnetwork.vn,9,0.02
+MyCompany,MyCompany,9,0.02
+(Trống O= / Tự ký / Mặc định),36105.titmit.xyz,9,0.02
+(Trống O= / Tự ký / Mặc định),nethost-1911.inet.vn,9,0.02
+(Trống O= / Tự ký / Mặc định),ng-shost102.tenten.vn,9,0.02
+(Trống O= / Tự ký / Mặc định),riyadh.maychu.cloud,7,0.02
+Certera LLC,Certera LLC,7,0.02
+Hestia Control Panel,Hestia Control Panel,7,0.02
+Hostvn,Hostvn,7,0.02
+(Trống O= / Tự ký / Mặc định),nethost-3711.inet.vn,7,0.02
+(Trống O= / Tự ký / Mặc định),nethost-1111.inet.vn,7,0.02
+(Trống O= / Tự ký / Mặc định),ostrava.maychu.cloud,7,0.02
+(Trống O= / Tự ký / Mặc định),nethost-1011.inet.vn,6,0.01
+SSL Corporation,Cloudflare,6,0.01
+(Trống O= / Tự ký / Mặc định),Other / Unknown CA,6,0.01

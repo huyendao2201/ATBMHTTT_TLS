@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:13-alpine
+    container_name: tlsobs-db
+    environment:
+      POSTGRES_DB: observatory
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassphrase
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - tlsobs-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d observatory"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    image: mozilla/tls-observatory:1.3.20
+    container_name: tlsobs-api
+    command: ["/app/tlsobs-api"]
+    environment:
+      TLSOBS_POSTGRES: db:5432
+      TLSOBS_POSTGRESDB: observatory
+      TLSOBS_POSTGRESUSER: tlsobsapi
+      TLSOBS_POSTGRESPASS: mysecretpassphrase
+      TLSOBS_API_ENABLE: "on"
+      TLSOBS_STATICASSETPATH: /app/static
+    volumes:
+      - ./static:/app/static:ro
+    ports:
+      - "8083:8083"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  scanner:
+    image: tlsobs-scanner-patched:1.3.20-ocspguard
+    build:
+      context: .
+      dockerfile: Dockerfile.scanner
+    command: ["/app/tlsobs-scanner"]
+    environment:
+      TLSOBS_POSTGRES: db:5432
+      TLSOBS_POSTGRESDB: observatory
+      TLSOBS_POSTGRESUSER: tlsobsscanner
+      TLSOBS_POSTGRESPASS: mysecretpassphrase
+      TLSOBS_SCANNER_ENABLE: "on"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  tlsobs-pgdata:

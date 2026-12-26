@@ -1,0 +1,27 @@
+{
+  "total_hosts": 101718,
+  "success_hosts": 76062,
+  "success_pct": 74.78,
+  "rich_metadata_hosts": 76062,
+  "status_breakdown": {
+    "SUCCESS": 76062,
+    "TIMEOUT": 19106,
+    "DNS_ERROR": 2726,
+    "SSL_ERROR: SSLError": 1645,
+    "CONN_REFUSED": 1187,
+    "SSL_ERROR: SSLEOFError": 546,
+    "ERROR: [WinError 10054] An existing connection ": 446
+  },
+  "tls_version_pct": {
+    "TLSv1.3": 90.72,
+    "TLSv1.2": 9.28
+  },
+  "acme_short_lived_le_100d_pct": 80.84,
+  "compliant_le_398d_pct": 99.05,
+  "over_398d_pct": 0.93,
+  "ecc_or_eddsa_pct": 39.98,
+  "rsa_pct": 60.02,
+  "ct_embedded_sct_pct": 98.42,
+  "self_signed_pct": 1.47,
+  "expired_pct": 1.98
+}

@@ -1,0 +1,5 @@
+variant,units,with_cert,with_cert_pct,issuer_orgs,lets_encrypt_pct
+A: tat ca URL (cap host ap cho moi URL),1000000,682252,68.23,207,50.0
+B: chi URL https:// (http:// = khong co cert),1000000,605668,60.57,144,49.89
+C: chi URL status 200,883449,604551,68.43,194,50.49
+D: moi host 1 lan (khong trong so),104739,64326,61.42,207,57.5

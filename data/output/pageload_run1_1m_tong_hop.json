@@ -1,0 +1,95 @@
+{
+  "tag": "run1_1m",
+  "total_urls": 782000,
+  "top_http_status": {
+    "200": 365285,
+    "404": 118805,
+    "403": 69683,
+    "429": 31427,
+    "301": 7475,
+    "503": 7219,
+    "500": 4609,
+    "410": 4461,
+    "202": 3227,
+    "502": 2975
+  },
+  "top_errors": {
+    "DNS_ERROR": 92039,
+    "TIMEOUT": 50454,
+    "EMPTY_RESPONSE": 10496,
+    "SSL_ERROR:SSLError": 4141,
+    "CONN_REFUSED": 3178,
+    "OS_ERROR:64": 1418,
+    "DNS_TIMEOUT": 1087,
+    "OS_ERROR:None": 630,
+    "OS_ERROR:121": 240,
+    "OS_ERROR:10054": 65
+  },
+  "variants": {
+    "L1_loaded_https": {
+      "count": 569805,
+      "pct_of_total": 72.87,
+      "unique_issuer_o": 139,
+      "hhi": 3380.3,
+      "shares": {
+        "Let's Encrypt": 51.75,
+        "Cloudflare": 0.0,
+        "cPanel": 0.0,
+        "Sectigo": 4.07,
+        "DigiCert": 4.49,
+        "Google Trust Services": 24.57,
+        "GoDaddy": 2.33,
+        "Amazon": 4.76,
+        "ZeroSSL": 0.48,
+        "GlobalSign": 2.17,
+        "Other": 5.37
+      }
+    },
+    "L2_http200_https": {
+      "count": 334654,
+      "pct_of_total": 42.79,
+      "unique_issuer_o": 104,
+      "hhi": 3346.9,
+      "shares": {
+        "Let's Encrypt": 52.01,
+        "Cloudflare": 0.0,
+        "cPanel": 0.01,
+        "Sectigo": 4.09,
+        "DigiCert": 4.73,
+        "Google Trust Services": 23.09,
+        "GoDaddy": 2.61,
+        "Amazon": 4.72,
+        "ZeroSSL": 0.45,
+        "GlobalSign": 2.46,
+        "Other": 5.85
+      }
+    },
+    "L3_any_https_cert": {
+      "count": 590840,
+      "pct_of_total": 75.55,
+      "unique_issuer_o": 143,
+      "hhi": 3430.2,
+      "shares": {
+        "Let's Encrypt": 52.38,
+        "Cloudflare": 0.0,
+        "cPanel": 0.0,
+        "Sectigo": 4.01,
+        "DigiCert": 4.44,
+        "Google Trust Services": 24.31,
+        "GoDaddy": 2.26,
+        "Amazon": 4.6,
+        "ZeroSSL": 0.48,
+        "GlobalSign": 2.16,
+        "Other": 5.35
+      }
+    }
+  },
+  "l1_security_metrics": {
+    "tls13_pct": 91.72,
+    "acme_le100d_pct": 78.12,
+    "compliant_le398d_pct": 99.83,
+    "ct_sct_pct": 99.72,
+    "self_signed_pct": 0.26,
+    "expired_pct": 0.67
+  }
+}

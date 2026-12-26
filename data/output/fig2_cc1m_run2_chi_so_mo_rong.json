@@ -1,0 +1,28 @@
+{
+  "total_hosts": 101947,
+  "success_hosts": 76224,
+  "success_pct": 74.77,
+  "rich_metadata_hosts": 76224,
+  "status_breakdown": {
+    "SUCCESS": 76224,
+    "TIMEOUT": 18622,
+    "DNS_ERROR": 3183,
+    "SSL_ERROR: SSLError": 1583,
+    "CONN_REFUSED": 1343,
+    "SSL_ERROR: SSLEOFError": 568,
+    "ERROR: [WinError 10054] An existing connection ": 423,
+    "ERROR: [WinError 10049] The requested address i": 1
+  },
+  "tls_version_pct": {
+    "TLSv1.3": 90.94,
+    "TLSv1.2": 9.06
+  },
+  "acme_short_lived_le_100d_pct": 82.15,
+  "compliant_le_398d_pct": 99.16,
+  "over_398d_pct": 0.81,
+  "ecc_or_eddsa_pct": 40.89,
+  "rsa_pct": 59.11,
+  "ct_embedded_sct_pct": 98.63,
+  "self_signed_pct": 1.28,
+  "expired_pct": 1.85
+}

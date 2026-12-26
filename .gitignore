@@ -1,0 +1,16 @@
+# Môi trường ảo Python và bộ nhớ đệm biên dịch
+.venv/
+__pycache__/
+*.py[cod]
+data/temp_matplotlib/
+
+
+# Các tệp tạm (checkpoint) và log thô vượt giới hạn 100 MB/tệp của GitHub
+# (Các bảng số liệu tổng hợp .csv, .json và mẫu chạy thử trong data/ vẫn được giữ đầy đủ trên GitHub)
+data/input/*.partial.jsonl
+data/input/*.ckpt.jsonl
+data/input/cc_cache/
+data/output/pageload_run1_1m.csv
+data/output/pageload_vn1m.csv
+data/input/tso_repo/
+

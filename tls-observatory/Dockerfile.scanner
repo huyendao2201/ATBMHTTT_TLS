@@ -1,0 +1,8 @@
+FROM mozilla/tls-observatory:1.3.20
+USER root
+WORKDIR /go/src/github.com/mozilla/tls-observatory
+COPY worker/ocspStatus/ocspStatus.go /go/src/github.com/mozilla/tls-observatory/worker/ocspStatus/ocspStatus.go
+RUN GOFLAGS=-mod=vendor go install github.com/mozilla/tls-observatory/tlsobs-scanner && \
+    cp /go/bin/tlsobs-scanner /app/tlsobs-scanner
+WORKDIR /app
+USER app
